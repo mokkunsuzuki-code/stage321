@@ -1,75 +1,58 @@
-# Stage320: Proof URL Viewer (REMEDA)nnConvert untrusted AI vulnerability results into **externally verifiable proof**.nnStop trusting AI. Start verifying.n
+# Stage321: Signed Proof URL (REMEDA)
 
-Stage320 demonstrates how an AI-generated vulnerability claim can be transformed into a:
+Convert untrusted AI vulnerability results into **externally verifiable signed proof**.
 
-- Public Proof URL
-- Human-readable verification page
-- Machine-readable JSON proof
-- Tamper-detectable artifact (SHA256)
+Stop trusting AI. Start verifying.
+
+## Overview
+
+Stage321 extends Stage320 by adding a detached GPG signature to the proof JSON.
+
+This means the proof is not only public and tamper-detectable, but also signed by an identifiable issuer.
 
 ## Live Demo
 
-👉 https://mokkunsuzuki-code.github.io/stage320/
+https://mokkunsuzuki-code.github.io/stage321/
 
 Example Proof:
 
-👉 https://mokkunsuzuki-code.github.io/stage320/proof/demo-ai-vulnerability.html
+https://mokkunsuzuki-code.github.io/stage321/proof/demo-ai-vulnerability.html
 
 ## What This Proves
 
-AI outputs are normally:
+Stage320 proved:
 
+AI → Verification → Proof URL
 
-AI → result → not trusted
+Stage321 adds:
 
+Proof JSON → GPG Signature → Third-party verification
 
-REMEDA converts them into:
+## Signed Proof Files
 
+- `demo-ai-vulnerability.json`
+- `demo-ai-vulnerability.json.sig`
 
-AI → verification → proof URL → externally verifiable
-
-
-## Proof Structure
-
-Each proof includes:
-
-- Decision (ACCEPT / REJECT)
-- Trust Score
-- Integrity / Execution / Identity / Time
-- Approved by (identity)
-- Issued timestamp
-- SHA256 (tamper detection)
-- JSON proof (machine-readable)
-- Verification method (curl)
-
-## Example Verification
+## Verify Signature
 
 ```bash
-curl https://mokkunsuzuki-code.github.io/stage320/proofs/demo-ai-vulnerability.json
+gpg --verify demo-ai-vulnerability.json.sig demo-ai-vulnerability.json
+
+Expected result:
+
+Good signature from "Motohiro Suzuki <mokkun.suzuki@gmail.com>"
 Why This Matters
 
-Unverified AI outputs cannot be used in:
+SHA256 proves the data has not changed.
 
-Security reports
-Audits
-Contracts
+GPG signature proves who approved the proof.
 
-REMEDA converts AI results into provable evidence.
+Together, they create a stronger evidence layer for AI vulnerability verification.
 
-Architecture
-AI Result
-↓
-Verification
-↓
-Proof JSON
-↓
-Proof URL (HTML)
-↓
-Public / Verifiable
 Next
-Stage321: Signature (GPG / Sigstore)
-Stage322: Proof Chain / History
-Stage323: API-based Proof Issuance
+Stage322: Proof history / chain
+Stage323: API-based proof issuance
+Stage324: SaaS usage control and upgrade flow
 License
 
 MIT License
